@@ -30,8 +30,10 @@ app.get('/health', (c) => {
 // --- Auth middleware for all other routes ---
 
 app.use('/*', async (c, next) => {
-  // Skip auth for health check (already handled above)
   if (c.req.path === '/health') return next();
+
+  // Trust service binding calls from MCP gateway
+  if (c.req.header('X-Gateway-Tenant-Id')) return next();
 
   const token = c.env.TRANSPILER_TOKEN;
   if (!token) {
