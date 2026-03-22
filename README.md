@@ -1,3 +1,7 @@
+<div align="center">
+<img src="assets/banner.png" alt="n8n-transpiler — workflow to Workers" width="100%" />
+</div>
+
 # n8n-transpiler
 
 Cloudflare Worker that transpiles n8n workflow JSON into deployable Worker projects. Extracted compiler pipeline from the n8nconverter repo, wrapped in a Hono API.
@@ -64,3 +68,7 @@ POST /transpile
 ```
 
 The compiler pipeline supports: webhook triggers, schedule triggers, HTTP requests, conditionals (IF), switch nodes, loops (splitInBatches), data transforms, database queries (Postgres/MySQL via Hyperdrive), AI nodes (Workers AI), and code nodes (stub only).
+
+---
+
+Built by [Stackbilt](https://stackbilt.dev) — Apache-2.0 License
