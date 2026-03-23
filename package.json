@@ -1,9 +1,16 @@
 {
   "name": "n8n-transpiler",
   "version": "0.1.0",
-  "private": true,
   "license": "Apache-2.0",
   "author": "Stackbilt LLC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Stackbilt-dev/n8n-transpiler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Stackbilt-dev/n8n-transpiler/issues"
+  },
+  "homepage": "https://github.com/Stackbilt-dev/n8n-transpiler#readme",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

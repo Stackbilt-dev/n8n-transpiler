@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS transpile_audit (
   output_files  INTEGER NOT NULL,
   duration_ms   INTEGER NOT NULL,
   warnings      TEXT,            -- JSON array of warning strings
+  -- NOTE: caller_ip is PII. Handle per your privacy policy (retention limits, anonymization, or removal).
   caller_ip     TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );

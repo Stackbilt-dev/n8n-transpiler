@@ -4,7 +4,7 @@
 
 # n8n-transpiler
 
-Cloudflare Worker that transpiles n8n workflow JSON into deployable Worker projects. Extracted compiler pipeline from the n8nconverter repo, wrapped in a Hono API.
+Cloudflare Worker that transpiles n8n workflow JSON into deployable Worker projects. Compiler pipeline wrapped in a Hono API with bearer-token auth.
 
 ## API
 
