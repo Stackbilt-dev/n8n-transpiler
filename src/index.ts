@@ -29,18 +29,20 @@ app.get('/health', (c) => {
 
 // --- Auth middleware for all other routes ---
 
+// JSON, because callers parse every response.
+const unauthorized = { message: { error: 'Unauthorized' } };
+
 app.use('/*', async (c, next) => {
   if (c.req.path === '/health') return next();
 
-  // Trust service binding calls from MCP gateway
-  if (c.req.header('X-Gateway-Tenant-Id')) return next();
-
+  // Every caller sends the token, service bindings included: a header that only
+  // names the tenant can be set by anyone.
   const token = c.env.TRANSPILER_TOKEN;
   if (!token) {
     return c.json({ error: 'TRANSPILER_TOKEN not configured' }, 500);
   }
 
-  const middleware = bearerAuth({ token });
+  const middleware = bearerAuth({ token, noAuthenticationHeader: unauthorized, invalidAuthenticationHeader: unauthorized, invalidToken: unauthorized });
   return middleware(c, next);
 });
 

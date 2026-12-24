@@ -14,7 +14,7 @@ Returns service status. No auth required.
 ### `POST /transpile`
 Accepts an n8n workflow and returns scaffold-ready files.
 
-**Auth**: Bearer token (set `TRANSPILER_TOKEN` secret).
+**Auth**: Bearer token (set `TRANSPILER_TOKEN` secret). Service binding callers must send it too.
 
 **Request**:
 ```json
@@ -48,7 +48,7 @@ Accepts an n8n workflow and returns scaffold-ready files.
 
 ```bash
 npm install
-wrangler secret put TRANSPILER_TOKEN
+wrangler secret put TRANSPILER_TOKEN  # e.g. the output of: openssl rand -hex 32
 wrangler dev
 ```
 
@@ -57,6 +57,8 @@ wrangler dev
 ```bash
 wrangler deploy
 ```
+
+The Worker has no public address by default (`workers_dev = false` in `wrangler.toml`), so call it from another Worker through a service binding, or set `workers_dev = true` to call it over HTTP. Both need the bearer token.
 
 ## Architecture
 
